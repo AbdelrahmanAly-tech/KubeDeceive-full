@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  ip-list.txt: '172.18.0.4
+    172.18.0.3'
+  keys.txt: testlabel
+  usernames.txt: kubernetes-admin
+kind: ConfigMap
+metadata:
+  name: my-config
