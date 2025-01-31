@@ -1,0 +1,14 @@
+apiVersion: v1
+clusters:
+- cluster:
+    server: http://10.244.1.2:8080/audits
+  name: audit-webhook-service
+contexts:
+- context:
+    cluster: audit-webhook-service
+    user: ""
+  name: default-context
+current-context: default-context
+kind: Config
+preferences: {}
+users: []

@@ -1,0 +1,26 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+rules:
+  - level: Metadata
+    namespaces: ["default"]
+    verbs: ["get", "list", "delete"]
+    resources:
+      - group: ""
+        resources: ["pods"]
+  - level: RequestResponse
+    omitStages: ["RequestReceived"]
+    namespaces: ["default"]
+    verbs: ["create", "get", "delete"]
+    resources:
+      - group: ""
+        resources: ["secrets", "configmaps","pods"]
+  - level: Metadata
+    namespaces: ["default"]
+    resources:
+      - group: ""
+        resources: ["pods/exec"]
+  - level: None
+    verbs: ["watch"]
+    namespaces: ["*"]
+    resources:
+      - group: ""
