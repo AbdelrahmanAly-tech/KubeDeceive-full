@@ -51,7 +51,7 @@ Follow these steps to **reset and configure the environment**.
 
 ### 1️⃣ SSL Configuration  
 Before setting up the cluster, ensure that **SSL certificates** are properly configured.  
-Refer to the [SSL Configuration Guide](TLS configurations) for detailed instructions.
+Refer to the [SSL Configuration Guide](TLS_Configurations.md) for detailed instructions.
 
 ```bash
 
