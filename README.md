@@ -2,57 +2,17 @@
 
 ## Overview
 This repository contains a **real-time security framework** for Kubernetes environments, integrating **multi-class threat detection** and **adaptive deception** techniques.  
-### 🔹 **Core Components**  
+### 🏗️ **Core Components**  
 - **KServe** for scalable **machine learning-based threat classification**
 - **CICFlowMeter** for **NetFlow feature extraction**
 - **KubeDeceive** for **dynamic deployment of decoys**
 - **MAPE-K loop** for continuous security adaptation  
-### **📈 Performance Metrics**  
-**🔹 Detection Accuracy:** Up to 91%  
-**🔹 Decoy Success Rate:** Up to 93%  
-**🔹 Kubernetes Native Security Implementation**  
+### 📈 ** Performance Metrics**  
+- **Detection Accuracy:** Up to 91%  
+- **Decoy Success Rate:** Up to 93%  
+- **Kubernetes Native Security Implementation**  
 ---
-## 📁 Repository Structure & File References  
-### **🔹 Source Code & Core Components**  
-The **`Sourcecode/`** directory contains the **Go-based implementation of privilege escalation detection** and other core functionalities:
-- **`main.go`** → Main service entry point  
-- **`privilege_update.go`** → Handles privilege escalation and updates  
-- **`dockerfile`** → Defines the Docker image for this service  
-- **`go.mod` / `go.sum`** → Go dependencies  
-- **`IPs.txt`** → Contains trusted IPs for access control  
-- **`usernames.txt`** → List of whitelisted usernames  
 
-### **🔹 Model Image & KServe Configuration**  
-The **KServe model image** is **already built** and the used files are stored in the **`kserve_image/`** directory. This folder contains:  
-- **`Dockerfile`** → Base image configuration  
-- **`custom_model.py`** → Model inference logic  
-- **Pretrained model files**: `modelv2.pkl`, `pcav2.pkl`, `scalerv2.pkl`, `encoderv2.pkl`, `autoencoderv2.pkl`  
-- **`requirements.txt`** → Dependencies for KServe deployment  
-
-### **🔹 Kubernetes YAML Files**  
-- **YAML files for configuration exist in** `Yaml_files/`:  
-  - **`cicflowmeter-deployment.yaml`** → Defines **CICFlowMeter deployment**  
-  - **`custom_model_isvc.yaml`** → Deploys the **KServe inference model**  
-  - **`deployment.yaml`** → Deploys the **main application**  
-  - **`pv-pvc.yaml`** → Persistent storage configurations  
-  - **`rbac.yaml`** → RBAC configurations  
-  - **`webhook.yaml`** → Webhook deployment  
-
-### **🔹 KIND Cluster Configuration & Audit Policies**  
-- **Cluster configuration:**  
-  - **`cluster_auditconf.yaml`** → KIND cluster setup with audit logging  
-- **Audit logging files:**  
-  - **`audit-policy.yaml`** → Defines **audit policies** for Kubernetes API Server  
-  - **`webhook-config.yaml`** → Webhook integration for logging  
-
-
-
- 💡 The **Kubedeceive deployment** and **CICFlowMeter deployment** are **already built and uploaded**, but the dockerfiles/sourcecode files exist for modifications.  
-
-
-
-
----
 
 ## 🛡️ Features
 ✔ **Real-time multi-class threat detection** using ML models  
@@ -98,4 +58,45 @@ Refer to the [SSL Configuration Guide](TLS_Configurations.md) for detailed instr
 
 ### 5️⃣ Verify Deployment
 `kubectl get all -A`
+
+---
+## 📁 Repository Structure & File References  
+### **🔹 Source Code & Core Components**  
+The **`Sourcecode/`** directory contains the **Go-based implementation of the deception webhook** and other core functionalities:
+- **`main.go`** → implements a Kubernetes admission webhook that monitors API requests, detects privilege escalation attempts, applies deception-based defenses, captures network traffic using ksniff, and forwards extracted data to a KServe-based machine learning model for real-time threat classification.
+- **`privilege_update.go`** → Handles privilege escalation and updates  
+- **`dockerfile`** → Defines the Docker image for this service  
+- **`go.mod` / `go.sum`** → Go dependencies  
+- **`IPs.txt`** → Contains trusted IPs for access control  
+- **`usernames.txt`** → List of whitelisted usernames  
+
+### **🔹 Model Image & KServe Configuration**  
+The **KServe model image** is **already built** and the used files are stored in the **`kserve_image/`** directory. This folder contains:  
+- **`Dockerfile`** → Base image configuration  
+- **`custom_model.py`** → Model inference logic  
+- **Pretrained model files**: `modelv2.pkl`, `pcav2.pkl`, `scalerv2.pkl`, `encoderv2.pkl`, `autoencoderv2.pkl`  
+- **`requirements.txt`** → Dependencies for KServe deployment  
+
+### **🔹 Kubernetes YAML Files**  
+**YAML files for configuration exist in** `Yaml_files/`:  
+  - **`cicflowmeter-deployment.yaml`** → Defines **CICFlowMeter deployment**  
+  - **`custom_model_isvc.yaml`** → Deploys the **KServe inference model**  
+  - **`deployment.yaml`** → Deploys the **main application**  
+  - **`pv-pvc.yaml`** → Persistent storage configurations  
+  - **`rbac.yaml`** → RBAC configurations  
+  - **`webhook.yaml`** → Webhook deployment  
+
+### **🔹 KIND Cluster Configuration & Audit Policies**  
+ **Cluster configuration:**  
+  - **`cluster_auditconf.yaml`** → KIND cluster setup with audit logging  
+- **Audit logging files:**  
+  - **`audit-policy.yaml`** → Defines **audit policies** for Kubernetes API Server  
+  - **`webhook-config.yaml`** → Webhook integration for logging  
+
+
+ 💡 The **Kubedeceive deployment** and **CICFlowMeter deployment** images are **already built and uploaded**, but the dockerfiles/sourcecode files exist for modifications.  
+
+
+
+---
 
