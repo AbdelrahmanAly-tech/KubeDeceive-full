@@ -1,0 +1,53 @@
+# Use an Ubuntu image for the build environment
+FROM golang:1.15-buster as build-env
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the Go modules files and download dependencies
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy the rest of the application code
+COPY . .
+
+# Build the Go application
+RUN CGO_ENABLED=0 go build -o /webhook
+
+# Use Ubuntu for the runtime environment
+FROM ubuntu:20.04 as runtime
+
+# Install prerequisites
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install kubectl
+RUN curl -LO "https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl" && \
+    chmod +x kubectl && mv kubectl /usr/local/bin/
+
+# Install krew
+RUN ( set -x; cd "$(mktemp -d)" && \
+      OS="$(uname | tr '[:upper:]' '[:lower:]')" && \
+      ARCH="$(uname -m | sed -e 's/x86_64/amd64/' -e 's/\(arm\)\(64\)\?.*/\1\2/' -e 's/aarch64$/arm64/')" && \
+      KREW="krew-${OS}_${ARCH}" && \
+      curl -fsSLO "https://github.com/kubernetes-sigs/krew/releases/latest/download/${KREW}.tar.gz" && \
+      tar zxvf "${KREW}.tar.gz" && \
+      ./"${KREW}" install krew )
+
+# Add krew to PATH
+ENV PATH="/root/.krew/bin:$PATH"
+
+# Install the sniff plugin using krew
+RUN kubectl krew install sniff
+
+
+# Copy the built webhook binary from the build environment
+COPY --from=build-env /webhook /usr/local/bin/webhook
+
+# Ensure the webhook binary is executable
+RUN chmod +x /usr/local/bin/webhook
+
+# Set the entrypoint to the webhook binary
+ENTRYPOINT ["webhook"]
