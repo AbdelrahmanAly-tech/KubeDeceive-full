@@ -61,21 +61,9 @@ sudo kind create cluster --config cluster_auditconf.yaml
 # 3️⃣ Install KServe
 sudo curl -s "https://raw.githubusercontent.com/kserve/kserve/release-0.12/hack/quick_install.sh" | sudo bash
 
-# 4️⃣ Deploy Custom Model
-sudo kubectl apply -f custom_model_isvc.yaml
+# 4️⃣ Execute Overlay Script
+sudo python3 ./overlay.py
 
-# 5️⃣ Apply TLS Certificate for Webhook
-sudo kubectl -n default apply -f ./tls/example-webhook-tls.yaml
-
-# 6️⃣ Apply RBAC permissions
-sudo kubectl -n default apply -f rbac.yaml
-
-# 7️⃣ Deploy Webhook
-sudo kubectl -n default apply -f webhook.yaml
-
-# 8️⃣ Execute Overlay Script
-sudo python3 ../overlay.py
-
-# 9️⃣ Verify Deployment
+# 5️⃣ Verify Deployment
 kubectl get all -A
 
